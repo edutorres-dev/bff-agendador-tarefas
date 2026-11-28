@@ -29,7 +29,7 @@ import java.util.List;
 @SecurityRequirement(name = SecurityConfig.SECURITY_SCHEME)
 public class TarefasController {
 
-
+    // Service responsável pelas operações de gerenciamento de tarefas.
     private final TarefasService tarefasService;
 
     // Endpoint responsável por cadastrar uma nova tarefa.
@@ -99,6 +99,7 @@ public class TarefasController {
         // Envia o token para o Service identificar o usuário e buscar suas tarefas.
         List<TarefasDTOResponse> tarefas = tarefasService.buscaTarefasPorEmail(token);
 
+        // Retorna a lista de tarefas encontradas.
         return ResponseEntity.ok(tarefas);
     }
 

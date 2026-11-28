@@ -1,6 +1,7 @@
 package com.javanauta.bffagendadortarefas.controller;
 
 import com.javanauta.bffagendadortarefas.infrastructure.exception.ConflictException;
+import com.javanauta.bffagendadortarefas.infrastructure.exception.IllegalArgumentException;
 import com.javanauta.bffagendadortarefas.infrastructure.exception.ResourceNotFoundException;
 import com.javanauta.bffagendadortarefas.infrastructure.exception.UnauthorizedException;
 import org.springframework.http.HttpStatus;
@@ -31,5 +32,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(UnauthorizedException.class)
     public ResponseEntity<String> handleUnauthorizedException(UnauthorizedException ex) {
         return new ResponseEntity<>(ex.getMessage(), HttpStatus.UNAUTHORIZED);
+    }
+
+    // Retorna HTTP 400 quando os argumentos enviados são inválidos.
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<String> handlerIllegalArgumentException(IllegalArgumentException ex){
+        return  new ResponseEntity<>(ex.getMessage() , HttpStatus.BAD_REQUEST);
     }
 }

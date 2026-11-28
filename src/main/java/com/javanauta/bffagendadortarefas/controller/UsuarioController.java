@@ -8,6 +8,7 @@ import com.javanauta.bffagendadortarefas.business.dto.in.UsuarioDTORequest;
 import com.javanauta.bffagendadortarefas.business.dto.out.EnderecoDTOResponse;
 import com.javanauta.bffagendadortarefas.business.dto.out.TelefoneDTOResponse;
 import com.javanauta.bffagendadortarefas.business.dto.out.UsuarioDTOResponse;
+import com.javanauta.bffagendadortarefas.business.dto.out.ViaCepDTOResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -211,4 +212,26 @@ public class UsuarioController {
                 usuarioService.cadastraTelefone(token, dto)
         );
     }
+
+
+    // Endpoint responsável por buscar um endereço pelo CEP informado.
+    @PostMapping("/endereco/{cep}")
+    @SecurityRequirement(name = SecurityConfig.SECURITY_SCHEME)
+    @Operation(
+            summary = "Busca endereço pelo cep",
+            description = "Busca dados de endereço recebendo um cep"
+    )
+    @ApiResponse(responseCode = "200", description = "Dados de endereço retornados com sucesso")
+    @ApiResponse(responseCode = "404", description = "Cep inválido")
+    @ApiResponse(responseCode = "500", description = "Erro de servidor")
+    public ResponseEntity<ViaCepDTOResponse> buscarEndereco(@PathVariable("cep") String cep){
+
+        // Envia o CEP para o Service realizar a busca do endereço.
+        return ResponseEntity.ok(
+                usuarioService.buscarEnderecoPorCep(cep)
+        );
+    }
+
+
+
 }
